@@ -1,1 +1,199 @@
 
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070914">
+<title>THÀNH TRUNG+</title>
+<style>
+:root{--cyan:#8cecff;--muted:#aab5d1}*{box-sizing:border-box}
+body{margin:0;background:#070914;color:#f7f8ff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 15% 10%,#123e65 0,transparent 38%),radial-gradient(ellipse at 90% 5%,#38215e 0,transparent 35%),linear-gradient(135deg,#070914,#10152b 55%,#080b18)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.14;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:46px 46px}
+header{height:76px;padding:0 clamp(18px,5vw,70px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;background:#080b19a8;backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}
+.logo{font-weight:950;letter-spacing:.04em;font-size:20px}.logo b{color:var(--cyan)}.tag{font-size:10px;letter-spacing:.2em;color:#91eaff}
+button{cursor:pointer;border:0;font-weight:800;border-radius:12px;padding:12px 17px}
+.primary{color:#07101b;background:linear-gradient(100deg,#8cecff,#a5b4fc,#c4b5fd);box-shadow:0 8px 28px #63d7ff25}
+.ghost{background:#ffffff10;color:#e9efff;border:1px solid #ffffff25}
+main{width:min(1160px,92%);margin:auto;padding:38px 0 70px}
+.hero{min-height:320px;border:1px solid #ffffff24;border-radius:26px;overflow:hidden;position:relative;display:flex;align-items:end;padding:clamp(25px,5vw,55px);background:linear-gradient(90deg,#070b19f2 0%,#090d1cbb 48%,#080b1960),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.02;letter-spacing:-.055em;margin:13px 0}.hero h1 span{background:linear-gradient(90deg,#fff,#9cecff,#c4b5fd);-webkit-background-clip:text;color:transparent}
+.hero p{color:#c1cbe1;max-width:530px;line-height:1.7;margin:0 0 22px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:.24em}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:38px 0 17px}.section-head h2{font-size:23px;margin:0 0 5px}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tile{height:180px;border-radius:18px;overflow:hidden;position:relative;border:1px solid #ffffff20;background:#171d35}.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s;opacity:.85}.tile:hover img{transform:scale(1.07)}.tile:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#050816d9)}.tile span{position:absolute;bottom:13px;left:14px;z-index:1;font-weight:800;font-size:13px}
+.upload{margin-top:38px;padding:clamp(20px,4vw,34px);border:1px solid #9cecff35;border-radius:23px;background:linear-gradient(135deg,#172342c9,#10142bd9);box-shadow:0 20px 65px #0005}
+.upload-head{display:flex;justify-content:space-between;align-items:center;gap:15px}.upload h2{margin:0 0 7px}.upload p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.drop{margin-top:22px;border:1px dashed #8cecff78;border-radius:17px;padding:25px;text-align:center;background:#08112488}.drop .symbol{font-size:30px}.drop input{display:block;max-width:100%;margin:15px auto 0;color:#cbd5ed}.hint{font-size:11px!important;margin-top:12px!important}
+.progress{height:7px;background:#ffffff18;border-radius:99px;overflow:hidden;margin-top:15px;display:none}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8cecff,#a78bfa)}
+.status{font-size:13px;color:#a5f3fc;margin-top:12px;min-height:18px}
+.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:18px}.video-card{background:#0c1226;border:1px solid #ffffff1c;border-radius:16px;padding:10px;min-width:0}.video-card video{width:100%;aspect-ratio:16/9;background:#03050b;border-radius:10px}.video-card .name{font-size:12px;color:#cbd5ed;overflow-wrap:anywhere;padding:9px 3px 3px}
+#login{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:linear-gradient(135deg,#070914f4,#10152bf2),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85') center/cover}
+.login-card{width:min(440px,100%);padding:36px;border-radius:25px;text-align:center;border:1px solid #ffffff2b;background:#10172be8;box-shadow:0 30px 100px #0009;backdrop-filter:blur(18px)}
+.mark{width:62px;height:62px;border-radius:19px;margin:0 auto 19px;display:grid;place-items:center;background:linear-gradient(135deg,#8cecff,#a5b4fc,#c4b5fd);color:#07101b;font-size:24px;font-weight:950}
+.login-card h1{margin:8px 0;font-size:33px}.login-card p{color:var(--muted);font-size:13px;line-height:1.6}.login-card input{width:100%;height:50px;margin-top:12px;padding:0 14px;border-radius:12px;border:1px solid #ffffff30;background:#080d1c;color:white;font-size:15px;outline:none}.login-card input:focus{border-color:var(--cyan)}.login-card button{width:100%;margin-top:13px}.error{color:#ff9eae;font-size:12px;min-height:20px;margin-top:10px}
+@media(max-width:800px){.gallery{grid-template-columns:repeat(2,1fr)}.videos{grid-template-columns:repeat(2,1fr)}.tile{height:150px}}
+@media(max-width:520px){header{height:64px}.tag{display:none}.hero{min-height:300px}.section-head{align-items:start;flex-direction:column}.videos{grid-template-columns:1fr}.login-card{padding:27px}}
+</style>
+</head>
+<body>
+<div id="login">
+ <form class="login-card" id="loginForm">
+  <div class="mark">T+</div>
+  <div class="eyebrow">PRIVATE MEDIA SPACE</div>
+  <h1>THÀNH TRUNG+</h1>
+  <p>Nhập mã truy cập để mở không gian video riêng của bạn.</p>
+  <input id="key" type="password" placeholder="Nhập key của bạn" autocomplete="current-password" required>
+  <button class="primary" id="loginBtn">ĐĂNG NHẬP &nbsp; ↗</button>
+  <div class="error" id="loginError"></div>
+ </form>
+</div>
+<header>
+  <div class="logo">THÀNH TRUNG<b>+</b></div>
+  <div class="tag">YOUR PRIVATE MEDIA SPACE</div>
+  <button class="ghost" id="logout">Đăng xuất</button>
+</header>
+<main>
+ <section class="hero">
+  <div>
+   <div class="eyebrow">WELCOME TO YOUR SPACE</div>
+   <h1>Chạm vào thế giới<br><span>của riêng bạn.</span></h1>
+   <p>Một góc lưu trữ video với phong cách điện ảnh, hình nền ấn tượng và không gian riêng tư.</p>
+   <button class="primary" onclick="document.getElementById('videoFile').click()">＋ &nbsp; THÊM VIDEO</button>
+  </div>
+ </section>
+ <div class="section-head">
+  <div>
+   <h2>Không gian cảm hứng</h2>
+   <p>Bộ sưu tập hình nền phong cách điện ảnh.</p>
+  </div>
+  <span class="eyebrow">VISUAL GALLERY</span>
+ </div>
+ <section class="gallery">
+  <div class="tile"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=80" alt="Núi và hồ"><span>Into the wild</span></div>
+  <div class="tile"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=80" alt="Bầu trời đêm"><span>Midnight sky</span></div>
+  <div class="tile"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="Phong cảnh"><span>Golden hour</span></div>
+  <div class="tile"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80" alt="Đại dương"><span>Ocean mood</span></div>
+ </section>
+ <section class="upload" id="library">
+  <div class="upload-head">
+   <div>
+    <div class="eyebrow">MY VIDEO LIBRARY</div>
+    <h2>Thư viện video</h2>
+    <p>Chọn video từ thiết bị để tải lên và xem lại tại đây.</p>
+   </div>
+  </div>
+  <div class="drop">
+   <div class="symbol">⬆</div>
+   <strong>Thêm video của bạn</strong>
+   <p>Hỗ trợ video MP4, MOV, WEBM và các định dạng video phổ biến.</p>
+   <input id="videoFile" type="file" accept="video/*">
+   <button class="primary" id="uploadBtn">TẢI VIDEO LÊN</button>
+   <p class="hint">Giới hạn mỗi tệp: 500 MB. Dùng Persistent Disk trên Render nếu muốn giữ video sau khi khởi động lại.</p>
+   <div class="progress" id="progress"><i id="bar"></i></div>
+   <div class="status" id="status"></div>
+  </div>
+  <div class="videos" id="videos"></div>
+ </section>
+</main>
+<script>
+const loginLayer=document.getElementById('login'), loginForm=document.getElementById('loginForm'), loginError=document.getElementById('loginError');
+async function refreshVideos(){
+  const r=await fetch('/api/videos');
+  if(!r.ok)return;
+  const items=await r.json();
+  const box=document.getElementById('videos');
+  box.innerHTML='';
+  items.forEach(v=>{
+    const card=document.createElement('div');
+    card.className='video-card';
+    const player=document.createElement('video');
+    player.controls=true;
+    player.preload='metadata';
+    player.src=v.url;
+    const name=document.createElement('div');
+    name.className='name';
+    name.textContent=v.name;
+    card.append(player,name);
+    box.append(card);
+  });
+}
+async function check(){
+  try{
+    const r=await fetch('/session');
+    const d=await r.json();
+    if(d.authenticated){
+      loginLayer.style.display='none';
+      await refreshVideos();
+    }
+  }catch(e){}
+}
+loginForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  loginError.textContent='';
+  const b=document.getElementById('loginBtn');
+  b.disabled=true;
+  b.textContent='ĐANG KIỂM TRA...';
+  try{
+    const r=await fetch('/login',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({key:document.getElementById('key').value})
+    });
+    const d=await r.json();
+    if(d.ok){
+      loginLayer.style.display='none';
+      await refreshVideos();
+    }else{
+      loginError.textContent=d.message||'Key chưa đúng.';
+    }
+  }catch(e){
+    loginError.textContent='Không kết nối được máy chủ.';
+  }finally{
+    b.disabled=false;
+    b.textContent='ĐĂNG NHẬP ↗';
+  }
+});
+document.getElementById('logout').addEventListener('click',async()=>{
+  await fetch('/logout',{method:'POST'});
+  loginLayer.style.display='grid';
+  document.getElementById('key').value='';
+});
+document.getElementById('uploadBtn').addEventListener('click',()=>{
+  const file=document.getElementById('videoFile').files[0];
+  const status=document.getElementById('status');
+  if(!file){
+    status.textContent='Bạn hãy chọn một video trước nhé.';
+    return;
+  }
+  const data=new FormData();
+  data.append('video',file);
+  const xhr=new XMLHttpRequest();
+  const progress=document.getElementById('progress'),bar=document.getElementById('bar');
+  progress.style.display='block';
+  status.textContent='Đang tải video...';
+  xhr.open('POST','/api/videos');
+  xhr.upload.onprogress=e=>{
+    if(e.lengthComputable)bar.style.width=(e.loaded/e.total*100)+'%';
+  };
+  xhr.onload=()=>{
+    try{
+      const d=JSON.parse(xhr.responseText);
+      if(xhr.status>=200&&xhr.status<300&&d.ok){
+        status.textContent='Tải video thành công!';
+        document.getElementById('videoFile').value='';
+        refreshVideos();
+      }else{
+        status.textContent=d.message||'Tải lên thất bại.';
+      }
+    }catch(e){
+      status.textContent='Có lỗi khi tải video.';
+    }
+  };
+  xhr.onerror=()=>status.textContent='Mất kết nối khi tải video.';
+  xhr.send(data);
+});
+check();
+</script>
+</body>
+</html>
